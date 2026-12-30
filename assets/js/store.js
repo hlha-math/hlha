@@ -2,6 +2,7 @@
 (function (global) {
   'use strict';
   var KEY = '7elha_db_v1';
+  var DB_VERSION = 2;
   var SESSION = '7elha_session_v1';
 
   /* ---------- بيانات تجريبية ---------- */
@@ -73,7 +74,7 @@
   function seed() {
     var now = Date.now();
     var db = {
-      version: 1,
+      version: DB_VERSION,
       stages: STAGES,
       grades: GRADES,
       units: curriculum.units,
@@ -156,7 +157,12 @@
   function read() {
     var raw = localStorage.getItem(KEY);
     if (!raw) return seed();
-    try { return JSON.parse(raw); } catch (e) { return seed(); }
+    try {
+      var db = JSON.parse(raw);
+      /* لو البيانات المحفوظة على المتصفح من نسخة قديمة من المنهج، بنعيد التهيئة */
+      if (!db || db.version !== DB_VERSION) return seed();
+      return db;
+    } catch (e) { return seed(); }
   }
   function write(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
   function uid(prefix) { return (prefix || 'id') + '-' + Math.random().toString(36).slice(2, 9); }
