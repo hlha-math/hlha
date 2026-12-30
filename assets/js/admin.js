@@ -216,7 +216,7 @@
         gradeId: draft.gradeId, unitId: unitId, title: addLesson.title.value.trim(),
         order: Store.lessonsByUnit(unitId).length + 1, summary: 'درس جديد — عدّل الشرح من لوحة التحكم.',
         goals: [], examples: [], exercises: [],
-        videoUrl: addLesson.videoUrl.value.trim() || ('https://www.youtube.com/results?search_query=' + encodeURIComponent(addLesson.title.value.trim())),
+        videoUrl: addLesson.videoUrl.value.trim(),
         pdfs: pdfs
       });
       UI.toast('تم إضافة الدرس', 'ok'); render();

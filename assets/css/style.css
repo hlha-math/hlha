@@ -205,3 +205,14 @@ tbody tr:hover{background:#fbfdff}
 .center{text-align:center}
 .hide{display:none !important}
 .pill-role{background:rgba(142,219,255,.2);color:var(--sky);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+
+/* رئيسية مختصرة */
+.hero-slim{padding:52px 0 48px}
+.hero-narrow{max-width:720px;text-align:center;position:relative;z-index:1}
+.hero-narrow h1{font-size:clamp(30px,4.6vw,48px);margin-bottom:14px}
+.hero-narrow .lead{margin:0 auto 24px;max-width:46ch}
+.stage-grid .stage-card{display:flex;flex-direction:column;gap:6px;padding:26px;position:relative}
+.stage-grid .stage-card h3{font-size:24px}
+.stage-grid .stage-card .list-arrow{position:absolute;inset-inline-end:22px;bottom:20px;font-size:20px}
+.stats-line{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+@media(max-width:600px){.hero-slim{padding:38px 0 34px}}

@@ -139,5 +139,5 @@
       '</div></div>';
   }
 
-  document.addEventListener('DOMContentLoaded', start);
+  document.addEventListener('DOMContentLoaded', function () { UI.mount(); start(); });
 })(window);

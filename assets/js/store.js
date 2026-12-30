@@ -59,7 +59,7 @@
               { q: 'مثال محلول على ' + t, a: 'بنحدد المعطيات، وبنكتب القانون، وبنعوّض، وبعدها بنراجع الإجابة.' }
             ],
             exercises: [{ q: 'تدريب: طبق فكرة ' + t + ' على مثال من عندك.', a: 'الحل بيتابع في آخر الدرس.' }],
-            videoUrl: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(t + ' ' + g.name),
+            videoUrl: '',
             pdfs: [],
             l: l++
           });
@@ -138,12 +138,7 @@
         { id: 'att-2', userId: 'u-s1', date: isoDay(now - 86400000 * 9), status: 'غائب' },
         { id: 'att-3', userId: 'u-s2', date: isoDay(now - 86400000 * 2), status: 'حاضر' }
       ],
-      enrollments: [{ userId: 'u-s1', lessonId: 'l-e2-1', at: now - 86400000 * 4 }],
-      testimonials: [
-        { name: 'سارة أحمد', grade: 'الثاني الإعدادي', text: 'أول مرة أفهم فيثاغورس من غير حفظ. الفيديو والتدريبات خلّوني أحل لوحدي.' },
-        { name: 'محمد علي', grade: 'الثالث الإعدادي', text: 'الامتحانات الإلكترونية بتوريني غلطي فورًا، وده اللي فرق معايا.' },
-        { name: 'مريم حسن', grade: 'الخامس الابتدائي', text: 'الملخصات قصيرة وواضحة، وبلاقي الدرس في خطوتين.' }
-      ]
+      enrollments: [{ userId: 'u-s1', lessonId: 'l-e2-1', at: now - 86400000 * 4 }]
     };
     localStorage.setItem(KEY, JSON.stringify(db));
     return db;
@@ -256,7 +251,6 @@
     },
     enrollmentsByUser: function (uid2) { return read().enrollments.filter(function (e) { return e.userId === uid2; }); },
 
-    testimonials: function () { return read().testimonials || []; },
 
     /* الجلسة */
     login: function (email, password) {

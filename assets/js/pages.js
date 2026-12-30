@@ -7,70 +7,36 @@
 
   /* ---------- الرئيسية ---------- */
   function home() {
-    var grades = Store.grades(), lessons = [], exams = Store.publishedExams();
-    Store.unitsByGrade && grades.forEach(function (g) { lessons = lessons.concat(Store.lessonsByGrade(g.id)); });
-    var latest = lessons.slice(0, 6);
-    var students = Store.students().length;
-
-    var stagesHTML = Store.stages().map(function (s) {
-      var list = Store.gradesByStage(s.id).map(function (g) {
-        return '<a class="list-item" href="grade.html?g=' + g.id + '">' +
-          '<span class="list-num">' + esc(g.name.split(' ')[1] || '') + '</span>' +
-          '<span class="list-body"><b>' + esc(g.name) + '</b><span>' + esc(g.blurb) + '</span></span>' +
-          '<span class="list-arrow">←</span></a>';
-      }).join('');
-      return '<div class="card"><span class="chip">' + esc(s.name) + '</span><h3 class="mt-8">' + esc(s.desc) + '</h3>' +
-        '<div class="list mt-16">' + list + '</div></div>';
+    var grades = Store.grades();
+    var lessons = [];
+    grades.forEach(function (g) { lessons = lessons.concat(Store.lessonsByGrade(g.id)); });
+    var latest = lessons.slice(0, 3);
+    var stageCards = Store.stages().map(function (st) {
+      var list = Store.gradesByStage(st.id);
+      return '<a class="card stage-card" href="grades.html#' + st.id + '">' +
+        '<span class="chip chip-navy">' + list.length + ' صفوف</span>' +
+        '<h3 class="mt-8">' + esc(st.name) + '</h3>' +
+        '<p>' + esc(st.desc) + '</p>' +
+        '<span class="list-arrow">←</span></a>';
     }).join('');
 
     var lessonsHTML = latest.map(function (l) {
       return '<a class="card" href="lesson.html?id=' + l.id + '">' +
         '<span class="chip chip-navy">' + esc(gradeName(l.gradeId)) + '</span>' +
         '<h3 class="mt-8">' + esc(l.title) + '</h3>' +
-        '<p>' + esc(l.summary).slice(0, 90) + '…</p>' +
-        '<div class="card-foot"><span class="meta">فيديو + ملخص + تدريبات</span><span class="chip">ابدأ</span></div></a>';
-    }).join('');
-
-    var examsHTML = exams.slice(0, 3).map(function (e) {
-      return '<a class="card" href="exam.html?id=' + e.id + '">' +
-        '<span class="chip chip-warn">امتحان</span>' +
-        '<h3 class="mt-8">' + esc(e.title) + '</h3>' +
-        '<p>' + esc(gradeName(e.gradeId)) + '</p>' +
-        '<div class="card-foot"><span class="meta">' + e.questions.length + ' أسئلة · ' + e.durationMin + ' دقيقة</span><span class="chip">ابدأ</span></div></a>';
-    }).join('');
-
-    var reviews = Store.testimonials().map(function (t) {
-      return '<div class="card"><p>«' + esc(t.text) + '»</p><div class="card-foot"><b>' + esc(t.name) + '</b><span class="chip chip-navy">' + esc(t.grade) + '</span></div></div>';
+        '<div class="card-foot"><span class="meta">شرح · أمثلة · تدريبات</span><span class="chip">افتح الدرس</span></div></a>';
     }).join('');
 
     document.getElementById('app').innerHTML = '' +
-      '<section class="hero"><div class="container hero-inner">' +
-        '<div><span class="tag">مدرسة رياضيات أونلاين · مصر</span>' +
-          '<h1>افهم، تدرب،<br>حلّها بنفسك.</h1>' +
-          '<p class="lead">منصة حلّها بتشرح الرياضيات بالعامية المصرية، بفيديو قصير لكل درس، ملخص وتمارين، وامتحانات إلكترونية بتصحح نفسها وبتوريك غلطك فين.</p>' +
-          '<div class="hero-actions"><a class="btn btn-sky" href="grades.html">ابدأ التعلم</a><a class="btn btn-ghost" href="exams.html" style="color:#fff;border-color:rgba(255,255,255,.4)">جرّب امتحان</a></div>' +
-        '</div>' +
-        '<div class="hero-card"><h3>المنصة فيها إيه؟</h3><ul class="hero-list">' +
-          '<li><span class="tick">✓</span> 9 صفوف من الأول الابتدائي للثالث الإعدادي</li>' +
-          '<li><span class="tick">✓</span> وحدات ودروس بشرح وأمثلة محلولة وتدريبات</li>' +
-          '<li><span class="tick">✓</span> امتحانات بمؤقت وتصحيح فوري وترتيب عشوائي</li>' +
-          '<li><span class="tick">✓</span> واجبات بتتسلّم أونلاين وبتتصحح بدرجات</li>' +
-          '<li><span class="tick">✓</span> لوحة طالب ولوحة تحكم للمدرسة</li>' +
-        '</ul></div>' +
+      '<section class="hero hero-slim"><div class="container hero-narrow">' +
+        '<h1>افهم، تدرب،<br>حلّها بنفسك.</h1>' +
+        '<p class="lead">رياضيات بشرح بسيط، تدريبات، وامتحانات بتصحح نفسها — من الأول الابتدائي للثالث الإعدادي.</p>' +
+        '<a class="btn btn-sky" href="grades.html">ابدأ التعلم</a>' +
       '</div></section>' +
 
       '<section class="block"><div class="container">' +
-        '<div class="stats">' +
-          '<div class="stat"><b>' + grades.length + '</b><span>صف دراسي</span></div>' +
-          '<div class="stat"><b>' + Store.db().lessons.length + '</b><span>درس</span></div>' +
-          '<div class="stat"><b>' + Store.db().units.length + '</b><span>وحدة</span></div>' +
-          '<div class="stat"><b>' + students + '</b><span>طالب مسجّل</span></div>' +
-        '</div>' +
-      '</div></section>' +
-
-      '<section class="block" id="stages"><div class="container">' +
-        '<div class="section-head"><p class="eyebrow">المراحل الدراسية</p><h2>اختار مرحلتك وابدأ</h2><p>كل صف فيه وحداته ودروسه وامتحاناته.</p></div>' +
-        '<div class="grid grid-3">' + stagesHTML + '</div>' +
+        '<div class="grid grid-2 stage-grid">' + stageCards + '</div>' +
+        '<p class="stats-line">' + grades.length + ' صفوف · ' + lessons.length + ' درس · ' + Store.publishedExams().length + ' امتحان</p>' +
       '</div></section>' +
 
       '<section class="block" style="background:#fff"><div class="container">' +
@@ -78,30 +44,8 @@
         '<div class="grid grid-3">' + lessonsHTML + '</div>' +
       '</div></section>' +
 
-      '<section class="block"><div class="container">' +
-        '<div class="section-head"><p class="eyebrow">الامتحانات المتاحة</p><h2>اختبر نفسك</h2></div>' +
-        '<div class="grid grid-3">' + examsHTML + '</div>' +
-      '</div></section>' +
-
-      '<section class="block" style="background:#fff"><div class="container">' +
-        '<div class="section-head"><p class="eyebrow">آراء الطلاب</p><h2>قالوا عن حلّها</h2></div>' +
-        '<div class="grid grid-3">' + reviews + '</div>' +
-      '</div></section>' +
-
-      '<section class="block"><div class="container">' +
-        '<div class="section-head"><p class="eyebrow">الأسئلة الشائعة</p><h2>أسئلة بتتكرر</h2></div>' +
-        '<div class="faq">' +
-          '<details open><summary>هل المنصة مجانية؟</summary><p>النسخة الحالية تجريبية، وكل المحتوى متاح للتجربة. في النسخة الكاملة بعض الامتحانات والواجبات بتكون لحساب الطالب.</p></details>' +
-          '<details><summary>هل محتاج أحمل أي برنامج؟</summary><p>لا، المنصة بتشتغل من المتصفح على الموبايل أو التابلت أو الكمبيوتر.</p></details>' +
-          '<details><summary>إزاي أشوف نتيجتي؟</summary><p>بعد ما تسلّم الامتحان بتظهر النتيجة فورًا مع الإجابات الصحيحة والغلط، وبتتحفظ في لوحتك.</p></details>' +
-          '<details><summary>هل الواجبات بتتصحح؟</summary><p>أيوه، المدرسة بتراجع الواجب وتحط درجة وتعليق، وبتشوفهم في لوحتك.</p></details>' +
-        '</div>' +
-      '</div></section>' +
-
-      '<section class="block" style="background:linear-gradient(135deg,#0b2545,#1d6fd0);color:#fff"><div class="container center">' +
-        '<h2 style="font-size:30px;font-weight:900">جاهز تبدأ؟</h2>' +
-        '<p style="color:#cfe2f4;margin:10px 0 22px">اعمل حساب في دقيقة، وابدأ من أول درس في صفك.</p>' +
-        '<div class="row" style="justify-content:center"><a class="btn btn-sky" href="signup.html">إنشاء حساب طالب</a><a class="btn btn-ghost" href="login.html" style="color:#fff;border-color:rgba(255,255,255,.4)">عندي حساب</a></div>' +
+      '<section class="block"><div class="container center">' +
+        '<a class="btn" href="signup.html">اعمل حساب وابدأ</a>' +
       '</div></section>';
   }
 
@@ -115,7 +59,7 @@
           '<h3>' + esc(g.name) + '</h3><p>' + esc(g.blurb) + '</p>' +
           '<div class="card-foot"><span class="meta">' + lessons + ' درس · ' + exams + ' امتحان</span><span class="chip">افتح الصف</span></div></a>';
       }).join('');
-      return '<section class="block"><div class="container"><div class="section-head"><p class="eyebrow">' + esc(s.name) + '</p><h2>' + esc(s.desc) + '</h2></div>' +
+      return '<section class="block" id="' + s.id + '"><div class="container"><div class="section-head"><p class="eyebrow">' + esc(s.name) + '</p><h2>' + esc(s.desc) + '</h2></div>' +
         '<div class="grid grid-3">' + cards + '</div></div></section>';
     }).join('');
     document.getElementById('app').innerHTML = '<div class="page-head"><div class="container"><h1>المراحل والصفوف</h1><p>اختار صفك وشوف وحداته ودروسه وامتحاناته.</p></div></div>' + html;
@@ -133,7 +77,7 @@
     var unitsHTML = units.map(function (u, i) {
       var lessons = Store.lessonsByUnit(u.id).map(function (l) {
         return '<a class="list-item" href="lesson.html?id=' + l.id + '"><span class="list-num">' + l.order + '</span>' +
-          '<span class="list-body"><b>' + esc(l.title) + '</b><span>شرح · أمثلة محلولة · تدريبات · فيديو</span></span>' +
+          '<span class="list-body"><b>' + esc(l.title) + '</b><span>شرح · أمثلة محلولة · تدريبات</span></span>' +
           '<span class="list-arrow">←</span></a>';
       }).join('');
       return '<div class="card mt-16"><div class="between"><h3>' + esc(u.title) + '</h3><span class="chip">' + Store.lessonsByUnit(u.id).length + ' دروس</span></div>' +
@@ -186,8 +130,9 @@
       '<div class="page-body"><div class="container">' +
         '<div class="grid grid-2">' +
           '<div><div class="card"><h3>هتتعلم إيه</h3><ul class="mt-8" style="padding-inline-start:20px">' + goals + '</ul></div>' +
-            '<div class="card mt-16"><h3>الفيديو</h3><p class="mt-8">' + esc(l.title) + '</p>' +
-              '<a class="btn mt-8" href="' + esc(l.videoUrl) + '" target="_blank" rel="noreferrer">افتح الفيديو على يوتيوب</a></div>' +
+            '<div class="card mt-16"><h3>فيديو الدرس</h3>' + (l.videoUrl
+              ? '<p class="mt-8">' + esc(l.title) + '</p><a class="btn mt-8" href="' + esc(l.videoUrl) + '" target="_blank" rel="noreferrer">افتح الفيديو</a>'
+              : '<p class="muted mt-8">الفيديو قريبًا — لسه ما اترفعش. الشرح والأمثلة والتدريبات تحت جاهزين.</p>') + '</div>' +
             '<div class="card mt-16"><h3>ملفات الدرس</h3><div class="mt-8">' + pdfs + '</div></div></div>' +
           '<div><div class="card"><h3>أمثلة محلولة</h3>' + examples + '</div>' +
             '<div class="card mt-16"><h3>تدريبات بعد الدرس</h3>' + exercises + '</div>' +
@@ -223,7 +168,15 @@
 
   /* ---------- الواجبات ---------- */
   function homeworkPage() {
-    var user = Store.requireAuth ? Store.currentUser() : null;
+    var user = Store.currentUser();
+    if (!user || user.role !== 'student') {
+      document.getElementById('app').innerHTML = '<div class="page-head"><div class="container"><h1>الواجبات</h1><p>الواجبات متاحة للطلاب المسجلين فقط.</p></div></div>' +
+        '<div class="page-body"><div class="container"><div class="form-card center">' +
+        '<h2>سجّل دخولك الأول</h2><p class="sub">الواجبات ومواعيد التسليم بتظهر لحساب الطالب بس.</p>' +
+        '<div class="row" style="justify-content:center"><a class="btn" href="login.html?next=homework.html">تسجيل الدخول</a><a class="btn btn-ghost" href="signup.html">إنشاء حساب</a></div>' +
+        '</div></div></div>';
+      return;
+    }
     var app = document.getElementById('app');
     var gradeId = user && user.gradeId ? user.gradeId : (qs('g') || '');
     var list = gradeId ? Store.homeworkByGrade(gradeId) : Store.homework();
@@ -248,7 +201,7 @@
     }).join('');
 
     app.innerHTML = '<div class="page-head"><div class="container"><h1>الواجبات</h1><p>' +
-      (user ? 'واجبات صفك، وسلّم إجابتك أونلاين.' : 'سجّل دخولك عشان تشوف واجبات صفك وتسلمها.') + '</p></div></div>' +
+      'واجبات صفك، وسلّم إجابتك أونلاين.' + '</p></div></div>' +
       '<div class="page-body"><div class="container">' +
       (items || '<div class="empty">مفيش واجبات للصف ده لحد الآن.</div>') + '</div></div>';
 
@@ -385,6 +338,13 @@
         '<div class="card"><h3>لمين؟</h3><p>من الصف الأول الابتدائي للثالث الإعدادي، بمنهج مصري وشرح بالعامية، مع أمثلة محلولة وتمارين وواجبات.</p></div>' +
         '<div class="card"><h3>إزاي بتشتغل؟</h3><p>الطالب بيعمل حساب، بيختار صفه، بيمشي على الوحدات والدروس، بيسلّم واجباته، وبيمتحن إلكترونيًا وبيشوف نتيجته فورًا.</p></div>' +
         '<div class="card"><h3>للمدرسة</h3><p>لوحة تحكم كاملة: طلاب، مراحل وصفوف، وحدات ودروس، امتحانات وأسئلة ودرجات، واجبات وتصحيح، حضور وتقارير أداء.</p></div>' +
+      '</div>' +
+      '<div class="section-head mt-32"><p class="eyebrow">الأسئلة الشائعة</p><h2>أسئلة بتتكرر</h2></div>' +
+      '<div class="faq">' +
+        '<details><summary>هل المنصة مجانية؟</summary><p>النسخة الحالية تجريبية، وكل المحتوى متاح للتجربة.</p></details>' +
+        '<details><summary>هل محتاج أحمل أي برنامج؟</summary><p>لا، المنصة بتشتغل من المتصفح على الموبايل أو التابلت أو الكمبيوتر.</p></details>' +
+        '<details><summary>إزاي أشوف نتيجتي؟</summary><p>بعد ما تسلّم الامتحان بتظهر النتيجة فورًا مع الإجابات الصحيحة والغلط، وبتتحفظ في لوحتك.</p></details>' +
+        '<details><summary>هل الواجبات بتتصحح؟</summary><p>أيوه، المدرسة بتراجع الواجب وتحط درجة وتعليق، وبتشوفهم في لوحتك.</p></details>' +
       '</div></div></div>';
   }
 

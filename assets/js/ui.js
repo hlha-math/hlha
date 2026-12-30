@@ -79,7 +79,7 @@
           '<div><h4>حلّها | 7ELHA ACADEMY</h4><p>منصة رياضيات مصرية: افهم، تدرب، حلّها بنفسك.</p><p>من الصف الأول الابتدائي حتى الثالث الإعدادي.</p></div>' +
           '<div><h4>روابط سريعة</h4><a href="index.html">الرئيسية</a><a href="grades.html">المراحل والصفوف</a><a href="exams.html">الامتحانات</a><a href="homework.html">الواجبات</a></div>' +
           '<div><h4>الحساب</h4><a href="login.html">تسجيل الدخول</a><a href="signup.html">إنشاء حساب</a><a href="dashboard.html">لوحة الطالب</a><a href="admin.html">لوحة التحكم</a></div>' +
-          '<div><h4>تواصل معنا</h4><p>واتساب: 0100 000 0000</p><p>البريد: info@7elha.com</p><p>السبت — الخميس، 10 ص إلى 6 م</p></div>' +
+          '<div><h4>تواصل معنا</h4><p>بيانات التواصل هتتضاف هنا قريبًا.</p><a href="about.html">عن المنصة</a></div>' +
         '</div>' +
         '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' حلّها — جميع الحقوق محفوظة.</span><span>النسخة التجريبية — البيانات محفوظة على جهازك فقط.</span></div>' +
       '</div></footer>';
