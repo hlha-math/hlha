@@ -212,6 +212,7 @@ tbody tr:hover{background:#fbfdff}
 .hero-narrow h1{font-size:clamp(30px,4.6vw,48px);margin-bottom:14px}
 .hero-narrow .lead{margin:0 auto 24px;max-width:46ch}
 .stage-grid .stage-card{display:flex;flex-direction:column;gap:6px;padding:26px;position:relative}
+.stage-grid .stage-card .chip{align-self:flex-start}
 .stage-grid .stage-card h3{font-size:24px}
 .stage-grid .stage-card .list-arrow{position:absolute;inset-inline-end:22px;bottom:20px;font-size:20px}
 .stats-line{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
