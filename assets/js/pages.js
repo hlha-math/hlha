@@ -126,16 +126,16 @@
 
     app.innerHTML = '<div class="page-head"><div class="container">' +
       '<div class="breadcrumb"><a href="index.html">الرئيسية</a> / <a href="grades.html">المراحل</a> / <a href="grade.html?g=' + l.gradeId + '">' + esc(grade ? grade.name : '') + '</a> / ' + esc(unit ? unit.title : '') + '</div>' +
-      '<h1>' + esc(l.title) + '</h1><p>' + esc(l.summary) + '</p></div></div>' +
+      '<h1>' + esc(l.title) + '</h1>' + (l.review ? '<p class="chip chip-warn mt-8">قيد المراجعة</p>' : '') + '<p>' + esc(l.summary) + '</p></div></div>' +
       '<div class="page-body"><div class="container">' +
         '<div class="grid grid-2">' +
-          '<div><div class="card"><h3>هتتعلم إيه</h3><ul class="mt-8" style="padding-inline-start:20px">' + goals + '</ul></div>' +
+          '<div>' + (goals ? '<div class="card"><h3>هتتعلم إيه</h3><ul class="mt-8" style="padding-inline-start:20px">' + goals + '</ul></div>' : '') +
             '<div class="card mt-16"><h3>فيديو الدرس</h3>' + (l.videoUrl
               ? '<p class="mt-8">' + esc(l.title) + '</p><a class="btn mt-8" href="' + esc(l.videoUrl) + '" target="_blank" rel="noreferrer">افتح الفيديو</a>'
               : '<p class="muted mt-8">الفيديو قريبًا — لسه ما اترفعش. الشرح والأمثلة والتدريبات تحت جاهزين.</p>') + '</div>' +
             '<div class="card mt-16"><h3>ملفات الدرس</h3><div class="mt-8">' + pdfs + '</div></div></div>' +
-          '<div><div class="card"><h3>أمثلة محلولة</h3>' + examples + '</div>' +
-            '<div class="card mt-16"><h3>تدريبات بعد الدرس</h3>' + exercises + '</div>' +
+          '<div>' + (examples ? '<div class="card"><h3>أمثلة محلولة</h3>' + examples + '</div>' : '') +
+            (exercises ? '<div class="card mt-16"><h3>تدريبات بعد الدرس</h3>' + exercises + '</div>' : '') +
             '<div class="card mt-16"><h3>امتحانات الصف</h3>' + (exams.length ? exams.map(function (e) {
               return '<a class="list-item mt-8" href="exam.html?id=' + e.id + '"><span class="list-num">✓</span><span class="list-body"><b>' + esc(e.title) + '</b><span>' + e.questions.length + ' أسئلة · ' + e.durationMin + ' دقيقة</span></span><span class="list-arrow">←</span></a>';
             }).join('') : '<div class="empty">مفيش امتحانات منشورة.</div>') + '</div></div>' +
