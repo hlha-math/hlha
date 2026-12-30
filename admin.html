@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — حلّها</title>
+<meta name="description" content="لوحة تحكم المدرسة في منصة حلّها.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="admin">
+<div id="site-header"></div>
+<main>
+<div class="page-head"><div class="container">
+<div class="breadcrumb">لوحة التحكم</div>
+<h1>لوحة تحكم المدرسة</h1>
+<p>مرحبًا <b id="adminName">—</b> — من هنا بتدير الطلاب والمنهج والامتحانات والواجبات والحضور والتقارير.</p>
+</div></div>
+<div class="page-body"><div class="container">
+<div class="tabs">
+  <button data-tab="overview" class="active">نظرة عامة</button>
+  <button data-tab="students">الطلاب</button>
+  <button data-tab="curriculum">المنهج والدروس</button>
+  <button data-tab="exams">الامتحانات</button>
+  <button data-tab="homework">الواجبات</button>
+  <button data-tab="attendance">الحضور</button>
+  <button data-tab="reports">التقارير</button>
+</div>
+<div id="adminBody"></div>
+</div></div>
+</main>
+<div id="site-footer"></div>
+<div id="toasts"></div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
