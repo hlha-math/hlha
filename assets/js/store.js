@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
   var KEY = '7elha_db_v1';
-  var DB_VERSION = 4;
+  var DB_VERSION = 5;
   var SESSION = '7elha_session_v1';
 
   /* ---------- بيانات تجريبية ---------- */
@@ -71,7 +71,7 @@
           units.push({ id: uid, gradeId: g.id, title: u.title, order: ui + 1 });
           u.lessons.forEach(function (t, ti) {
             lessons.push({
-              id: 'l-' + g.id + '-' + (ti + 1 + ui * 3),
+              id: 'l-' + g.id + '-u' + (ui + 1) + '-' + (ti + 1),
               unitId: uid, gradeId: g.id, title: t, order: ti + 1,
               summary: REVIEW_NOTE, goals: [], examples: [], exercises: [],
               videoUrl: '', pdfs: [], review: true, l: l++
@@ -87,7 +87,7 @@
         units.push({ id: uid, gradeId: g.id, title: 'الوحدة ' + (ui + 1) + ': ' + ut, order: ui + 1 });
         topics.slice(ui * perUnit, (ui + 1) * perUnit).forEach(function (t, ti) {
           lessons.push({
-            id: 'l-' + g.id + '-' + (ti + 1 + ui * perUnit),
+            id: 'l-' + g.id + '-u' + (ui + 1) + '-' + (ti + 1),
             unitId: uid, gradeId: g.id, title: t, order: ti + 1,
             summary: SUMMARY_TEXT.default,
             goals: ['تفهم فكرة ' + t + ' من غير حفظ', 'تحل أمثلة على ' + t + ' بنفسك', 'تعرف الأخطاء الشائعة وتتجنبها'],
@@ -115,12 +115,7 @@
       grades: GRADES,
       units: curriculum.units,
       lessons: curriculum.lessons,
-      users: [
-        { id: 'u-admin', role: 'admin', name: 'أ. حلّها', email: 'admin@7elha.com', password: 'admin1234', stageId: '', gradeId: '', createdAt: now },
-        { id: 'u-s1', role: 'student', name: 'سارة أحمد', email: 'student@7elha.com', password: 'student1234', stageId: 'prep', gradeId: 'e2', createdAt: now },
-        { id: 'u-s2', role: 'student', name: 'محمد علي', email: 'mohamed@7elha.com', password: 'student1234', stageId: 'prep', gradeId: 'e3', createdAt: now },
-        { id: 'u-s3', role: 'student', name: 'مريم حسن', email: 'mariam@7elha.com', password: 'student1234', stageId: 'primary', gradeId: 'p5', createdAt: now }
-      ],
+      users: [],
       exams: [
         {
           id: 'ex-e2-1', gradeId: 'e2', unitId: 'u-e2-1', title: 'امتحان تجريبي (قيد المراجعة)',
@@ -156,25 +151,15 @@
           ]
         }
       ],
-      results: [
-        { id: 'r-1', userId: 'u-s1', examId: 'ex-e2-1', score: 7, total: 10, percent: 70, finishedAt: now - 86400000 * 3, answers: {} },
-        { id: 'r-2', userId: 'u-s1', examId: 'ex-e3-1', score: 8, total: 10, percent: 80, finishedAt: now - 86400000, answers: {} },
-        { id: 'r-3', userId: 'u-s2', examId: 'ex-e3-1', score: 6, total: 10, percent: 60, finishedAt: now - 86400000 * 2, answers: {} }
-      ],
+      results: [],
       homework: [
         { id: 'hw-e2-1', gradeId: 'e2', title: 'واجب فيثاغورس — تمارين الكتاب', desc: 'حل تمارين 1 إلى 6 في صفحة 45، واكتب خطوات الحل كاملة.', dueAt: now + 86400000 * 2, marks: 10, createdAt: now },
         { id: 'hw-e3-1', gradeId: 'e3', title: 'واجب النسب المثلثية', desc: 'اكتب قيم جا وجتا وظا للزوايا 30 و45 و60، وحل المثالين في آخر الدرس.', dueAt: now + 86400000 * 4, marks: 10, createdAt: now },
         { id: 'hw-p5-1', gradeId: 'p5', title: 'واجب النسبة والتناسب', desc: 'بسّط ثلاث نسب من الكتاب، واكتب خطوات التبسيط.', dueAt: now - 86400000, marks: 10, createdAt: now }
       ],
-      submissions: [
-        { id: 'sub-1', homeworkId: 'hw-e2-1', userId: 'u-s1', text: 'حليت التمارين من 1 لـ 6، وأرفقت خطوات الحل في الكراسة.', submittedAt: now - 3600000 * 5, marks: null, feedback: '', gradedAt: null }
-      ],
-      attendance: [
-        { id: 'att-1', userId: 'u-s1', date: isoDay(now - 86400000 * 2), status: 'حاضر' },
-        { id: 'att-2', userId: 'u-s1', date: isoDay(now - 86400000 * 9), status: 'غائب' },
-        { id: 'att-3', userId: 'u-s2', date: isoDay(now - 86400000 * 2), status: 'حاضر' }
-      ],
-      enrollments: [{ userId: 'u-s1', lessonId: 'l-e2-1', at: now - 86400000 * 4 }]
+      submissions: [],
+      attendance: [],
+      enrollments: []
     };
     localStorage.setItem(KEY, JSON.stringify(db));
     return db;
