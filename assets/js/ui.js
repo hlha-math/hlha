@@ -85,8 +85,21 @@
       '</div></footer>';
   }
 
+  var REAL_URL = 'https://dentora.pythonanywhere.com/hlha/';
+
+  function realVersionBar() {
+    return '<div class="real-bar" role="note">' +
+      '<div class="container real-bar-inner">' +
+        '<span class="real-bar-text">دي نسخة تجريبية للمعاينة. النسخة الكاملة بحسابات حقيقية وقاعدة بيانات على <b dir="ltr">dentora.pythonanywhere.com/hlha</b>.</span>' +
+        '<a class="real-bar-btn" href="' + REAL_URL + '" target="_blank" rel="noreferrer">افتح النسخة الكاملة</a>' +
+      '</div></div>';
+  }
+
   function mount() {
     var page = document.body.dataset.page;
+    if (!document.querySelector('.real-bar')) {
+      document.body.insertAdjacentHTML('afterbegin', realVersionBar());
+    }
     var active = document.body.dataset.nav || (page + '.html');
     var headerSlot = document.getElementById('site-header');
     if (headerSlot) headerSlot.outerHTML = headerHTML(active);

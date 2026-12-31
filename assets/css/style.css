@@ -217,3 +217,12 @@ tbody tr:hover{background:#fbfdff}
 .stage-grid .stage-card .list-arrow{position:absolute;inset-inline-end:22px;bottom:20px;font-size:20px}
 .stats-line{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
 @media(max-width:600px){.hero-slim{padding:38px 0 34px}}
+
+/* شريط النسخة الكاملة */
+.real-bar{background:linear-gradient(90deg,var(--blue),#0b2545);color:#fff;font-size:13.5px}
+.real-bar-inner{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 0;text-align:center}
+.real-bar-text{color:#e6f2ff;line-height:1.6}
+.real-bar-text b{color:#fff;font-weight:700}
+.real-bar-btn{background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease}
+.real-bar-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+@media(max-width:600px){.real-bar-inner{padding:8px 12px;gap:8px}.real-bar-text{font-size:12.5px}.real-bar-btn{font-size:12.5px;padding:5px 12px}}
